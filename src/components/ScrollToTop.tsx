@@ -5,6 +5,7 @@ const routeTitles: Record<string, string> = {
   '/': 'The Elephant Rose Foundation',
   '/about': 'About Us | The Elephant Rose Foundation',
   '/features': 'Features & Focus Areas | The Elephant Rose Foundation',
+  '/gallery': 'Gallery | The Elephant Rose Foundation',
   '/our-work': 'Our Work & Impact | The Elephant Rose Foundation',
   '/contact': 'Contact Us & Donate | The Elephant Rose Foundation',
 };

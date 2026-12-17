@@ -4,10 +4,10 @@ import { TreePine, Baby, Book, HeartHandshake, Sparkles, ArrowRight } from 'luci
 import { useEffect, useState } from 'react';
 
 export default function ImpactDashboard() {
-  const [trees, setTrees] = useState(0);
+  const [trees, setTrees] = useState(10);
   
   useEffect(() => {
-    // Keep at 0 for 150 days
+    // Keep at 10
   }, []);
 
   return (

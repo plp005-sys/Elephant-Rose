@@ -25,12 +25,15 @@ export default function Hero() {
             Small Actions,<br />
             <span className="text-[#71ea27]">Big Impact</span>
           </h1>
-          <p className="text-lg md:text-xl text-gray-200 mb-10 max-w-md italic font-serif leading-relaxed" style={{ fontStyle: 'italic' }}>
-            "A noble plan once recorded will never die but long after we are gone will be a living thing"
+          <p className="text-base md:text-lg text-gray-100 mb-8 max-w-lg font-light leading-relaxed">
+            Conservation education for rural Zimbabwe's children, through the <span className="font-bold italic">Elephant Rose Foundation Trust</span>.
           </p>
-          <Link to="/about" className="inline-block bg-[#bce3a5] text-green-900 font-bold px-8 py-3 rounded-full text-sm hover:bg-[#a6d18f] transition-all duration-300">
+          <Link to="/about" className="inline-block bg-[#bce3a5] text-green-900 font-bold px-8 py-3 rounded-full text-sm hover:bg-[#a6d18f] transition-all duration-300 mb-6">
             Our Approach
           </Link>
+          <p className="text-lg md:text-xl text-gray-200 max-w-md italic font-serif leading-relaxed" style={{ fontStyle: 'italic' }}>
+            "A noble plan once recorded will never die but long after we are gone will be a living thing"
+          </p>
         </motion.div>
 
         <motion.div 
@@ -60,7 +63,8 @@ export default function Hero() {
             img: cardImg1,
             bg: 'bg-blue-500/10 hover:bg-blue-500/20',
             border: 'border-blue-500/20',
-            imgClass: 'object-center'
+            imgClass: 'object-center',
+            link: null,
           },
           {
             title: 'Media Projects & Cinema',
@@ -68,7 +72,8 @@ export default function Hero() {
             img: cardImg2,
             bg: 'bg-green-500/10 hover:bg-green-500/20',
             border: 'border-green-500/20',
-            imgClass: 'object-center md:object-[center_20%]'
+            imgClass: 'object-center md:object-[center_20%]',
+            link: null,
           },
           {
             title: 'Fundraisers, Merch, Donations & Book Sales',
@@ -76,31 +81,53 @@ export default function Hero() {
             img: cardImg3,
             bg: 'bg-gray-500/10 hover:bg-gray-500/20',
             border: 'border-gray-500/20',
-            imgClass: 'object-center md:object-[center_20%]'
+            imgClass: 'object-center md:object-[center_20%]',
+            link: '/support-us',
           }
-        ].map((card, idx) => (
-          <motion.div
-            key={idx}
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.6 + idx * 0.2 }}
-            className={`glass-panel p-8 flex flex-col items-center text-center transition-colors duration-300 ${card.bg} ${card.border}`}
-          >
-            <div className="w-full h-48 rounded-2xl overflow-hidden mb-6 relative shadow-lg bg-emerald-950/40">
-               <img 
-                 src={card.img} 
-                 alt={card.title} 
-                 loading="lazy"
-                 decoding="async"
-                 width={500}
-                 height={300}
-                 className={`w-full h-full object-cover transition-transform duration-500 hover:scale-110 ${card.imgClass}`} 
-               />
-            </div>
-            <h3 className="text-xl font-bold mb-2 text-white">{card.title}</h3>
-            <p className="text-sm text-gray-400">{card.desc}</p>
-          </motion.div>
-        ))}
+        ].map((card, idx) => {
+          const content = (
+            <>
+              <div className="w-full h-48 rounded-2xl overflow-hidden mb-6 relative shadow-lg bg-emerald-950/40">
+                <img 
+                  src={card.img} 
+                  alt={card.title} 
+                  loading="lazy"
+                  decoding="async"
+                  width={500}
+                  height={300}
+                  className={`w-full h-full object-cover transition-transform duration-500 hover:scale-110 ${card.imgClass}`} 
+                />
+              </div>
+              <h3 className="text-xl font-bold mb-2 text-white">{card.title}</h3>
+              <p className="text-sm text-gray-400">{card.desc}</p>
+            </>
+          );
+
+          const cardClasses = `glass-panel p-8 flex flex-col items-center text-center transition-colors duration-300 ${card.bg} ${card.border}`;
+
+          return card.link ? (
+            <motion.div
+              key={idx}
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.6 + idx * 0.2 }}
+            >
+              <Link to={card.link} className={`${cardClasses} block hover:scale-[1.02]`}>
+                {content}
+              </Link>
+            </motion.div>
+          ) : (
+            <motion.div
+              key={idx}
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.6 + idx * 0.2 }}
+              className={cardClasses}
+            >
+              {content}
+            </motion.div>
+          );
+        })}
       </div>
     </section>
   );

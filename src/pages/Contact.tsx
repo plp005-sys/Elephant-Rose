@@ -241,7 +241,7 @@ export default function Contact() {
             </div>
             <h2 className="text-3xl md:text-4xl font-bold mb-6">Support Our Mission</h2>
             <p className="text-lg text-gray-300 max-w-3xl mx-auto mb-8">
-              Your contribution helps us continue our environmental education initiatives and support crucial green projects worldwide. Together, we can create a more sustainable future. We would love to hear from you.
+              Your contribution helps us continue our environmental education initiatives and support crucial green projects in Zimbabwe.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <button 
@@ -335,7 +335,7 @@ export default function Contact() {
                     <h4>Advocacy & Storytelling</h4>
                   </div>
                   <p className="text-sm text-gray-300">
-                    Amplify our message by sharing our documentaries, hosting community screenings, or contributing creative content.
+                    Amplify our message by sharing and subscribing to our Films and Documentaries, contributing creative content, or hosting community screenings.
                   </p>
                 </div>
               </div>

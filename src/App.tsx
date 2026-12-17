@@ -4,7 +4,9 @@ import Home from './pages/Home';
 import AboutUs from './pages/AboutUs';
 import Features from './pages/Features';
 import OurWork from './pages/OurWork';
+import SupportUs from './pages/SupportUs';
 import Contact from './pages/Contact';
+import NotFound from './pages/NotFound';
 
 export default function App() {
   return (
@@ -16,7 +18,9 @@ export default function App() {
         <Route path="/gallery" element={<Features />} />
         <Route path="/features" element={<Features />} />
         <Route path="/our-work" element={<OurWork />} />
+        <Route path="/support-us" element={<SupportUs />} />
         <Route path="/contact" element={<Contact />} />
+        <Route path="*" element={<NotFound />} />
       </Routes>
     </BrowserRouter>
   );

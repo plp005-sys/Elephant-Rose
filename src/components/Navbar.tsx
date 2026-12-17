@@ -30,6 +30,7 @@ export default function Navbar() {
     { name: 'About Us', path: '/about' },
     { name: 'Gallery', path: '/gallery' },
     { name: 'Our Work', path: '/our-work' },
+    { name: 'Support Us', path: '/support-us' },
     { name: 'Contact', path: '/contact' },
   ];
 
@@ -63,7 +64,7 @@ export default function Navbar() {
           </Link>
           
           {/* Desktop Navigation Links */}
-          <div className="hidden md:flex items-center gap-4 lg:gap-8 text-xs font-bold uppercase tracking-widest">
+          <div className="hidden md:flex items-center gap-3 lg:gap-6 text-xs font-bold uppercase tracking-widest">
             {navLinks.map((link) => (
               <Link 
                 key={link.path} 

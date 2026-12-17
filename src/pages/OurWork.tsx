@@ -142,6 +142,16 @@ export default function OurWork() {
 
       <main className="flex-grow flex flex-col items-center justify-center relative z-10 pt-28 pb-20 px-4 md:px-8 space-y-16">
         
+        {/* Page Title */}
+        <div className="w-full max-w-6xl mx-auto text-center mb-8">
+          <h1 className="text-4xl md:text-6xl font-extrabold mb-6 tracking-tight text-white drop-shadow-lg">
+            Our Work & Impact
+          </h1>
+          <p className="text-xl text-gray-300 max-w-3xl mx-auto">
+            Transforming communities through sustainable conservation, environmental education, and grassroots action across Zimbabwe.
+          </p>
+        </div>
+        
         {/* Rural Borehole Sinking & Garden of Peace Section */}
         <motion.section 
           id="borehole-project"
@@ -728,6 +738,35 @@ export default function OurWork() {
 
       </main>
       
+      {/* Closing CTA - Hand off to Support Us page */}
+      <motion.section
+        initial={{ opacity: 0, y: 30 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.8 }}
+        className="relative z-10 max-w-4xl mx-auto px-4 md:px-8 pb-16"
+      >
+        <Link
+          to="/support-us"
+          className="block bg-gradient-to-r from-[#71ea27]/20 to-[#71ea27]/10 border border-[#71ea27]/30 rounded-3xl p-8 md:p-10 hover:from-[#71ea27]/25 hover:to-[#71ea27]/15 hover:border-[#71ea27]/40 transition-all duration-300 hover:shadow-[0_0_30px_rgba(113,234,39,0.2)] group"
+        >
+          <div className="flex flex-col md:flex-row items-center justify-between gap-6">
+            <div className="text-center md:text-left">
+              <h3 className="text-2xl md:text-3xl font-bold text-white mb-2">
+                Want to help these projects grow?
+              </h3>
+              <p className="text-gray-300 text-base md:text-lg">
+                Shop merch, donate, or explore other ways to support our conservation work
+              </p>
+            </div>
+            <div className="inline-flex items-center gap-2 text-[#71ea27] font-bold text-lg group-hover:gap-3 transition-all shrink-0">
+              Support Us
+              <ArrowRight className="w-6 h-6" />
+            </div>
+          </div>
+        </Link>
+      </motion.section>
+
       <div className="relative z-10">
         <Footer textWhiteBold />
       </div>

@@ -45,7 +45,7 @@ export default function AboutSection() {
               We are passionate environmental advocates committed to protecting the wild and promoting sustainable living; The Elephant Rose Foundation aims to inspire the young through Rosie's story, (Rosie the African Elephant) promoting love, forgiveness, and environmental awareness. We strive to foster a compassion for all wildlife.
             </p>
             <a 
-              href="https://www.google.com/search?q=Rosie+the+African+Elephant+Janet+Kaschula+book" 
+              href="https://wa.me/263772112011?text=Hello%2C%20I%27d%20like%20to%20get%20a%20copy%20of%20Rosie%20the%20African%20Elephant%20book." 
               target="_blank" 
               rel="noopener noreferrer"
               className="inline-block bg-[#71ea27] hover:bg-[#71ea27]/80 text-[#0a473a] font-semibold py-3 px-8 rounded-full transition-colors duration-300"
