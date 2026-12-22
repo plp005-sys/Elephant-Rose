@@ -1,32 +1,32 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://www.elephantrosefoundation.org/</loc>
+    <loc>https://www.elephantrosefoundation.org.zw/</loc>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://www.elephantrosefoundation.org/about</loc>
+    <loc>https://www.elephantrosefoundation.org.zw/about</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.elephantrosefoundation.org/our-work</loc>
+    <loc>https://www.elephantrosefoundation.org.zw/our-work</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.elephantrosefoundation.org/support-us</loc>
+    <loc>https://www.elephantrosefoundation.org.zw/support-us</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.elephantrosefoundation.org/gallery</loc>
+    <loc>https://www.elephantrosefoundation.org.zw/gallery</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.elephantrosefoundation.org/contact</loc>
+    <loc>https://www.elephantrosefoundation.org.zw/contact</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

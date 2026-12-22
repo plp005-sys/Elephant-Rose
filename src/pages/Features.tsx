@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useCallback } from 'react';
 import { useLocation, useSearchParams } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import Navbar from '../components/Navbar';
@@ -9,52 +9,12 @@ import galleryBgImage from '../assets/images/ChatGPT Image Jul 22, 2026, 05_30_1
 import cinemaBgImage from '../assets/images/ChatGPT Image Jul 29, 2026, 12_28_28 PM.jpg';
 import mainBgImage from '../assets/images/ChatGPT Image Jul 29, 2026, 12_50_35 PM.png';
 import rosiePoster from '../assets/images/Rosie.jpg';
+
+// Lazy-loaded thumbnails only - full images loaded on demand
 import outreachImg1 from '../assets/images/IMG_5713.jpg';
-import outreachImg2 from '../assets/images/IMG_5791.jpg';
-import outreachImg3 from '../assets/images/IMG_5821.jpg';
-import outreachImg4 from '../assets/images/IMG_5871.jpg';
-import outreachImg5 from '../assets/images/IMG_7750.jpg';
-import outreachImg6 from '../assets/images/IMG_8107.jpg';
-import outreachImg7 from '../assets/images/IMG_8164.jpg';
-import outreachImg8 from '../assets/images/IMG_8181.jpg';
-import outreachImg9 from '../assets/images/IMG_8191.jpg';
-import outreachImg10 from '../assets/images/IMG_8271.jpg';
-
 import fundraiserImg1 from '../assets/images/IMG_0032.jpg';
-import fundraiserImg2 from '../assets/images/IMG_0033.jpg';
-import fundraiserImg3 from '../assets/images/IMG_0034.jpg';
-import fundraiserImg4 from '../assets/images/IMG_0037.jpg';
-import fundraiserImg5 from '../assets/images/IMG_0051.jpg';
-import fundraiserImg6 from '../assets/images/IMG_0059.jpg';
-import fundraiserImg7 from '../assets/images/IMG_0062.jpg';
-import fundraiserImg8 from '../assets/images/IMG_0063.jpg';
-import fundraiserImg9 from '../assets/images/IMG_0064.jpg';
-import fundraiserImg10 from '../assets/images/IMG_0065.jpg';
-import fundraiserImg11 from '../assets/images/IMG_1852.jpg';
-import fundraiserImg12 from '../assets/images/_MG_3559.jpg';
-
 import filmingImg1 from '../assets/images/IMG_4640.jpg';
-import filmingImg2 from '../assets/images/IMG_5967.jpg';
-import filmingImg3 from '../assets/images/IMG_7617.jpg';
-import filmingImg4 from '../assets/images/IMG_7691.jpg';
-import filmingImg5 from '../assets/images/IMG_7760.jpg';
-import filmingImg6 from '../assets/images/IMG_7969.jpg';
-import filmingImg7 from '../assets/images/IMG_8196.jpg';
-import filmingImg8 from '../assets/images/IMG_9049.jpg';
-import filmingImg9 from '../assets/images/IMG_9067.jpg';
-import filmingImg10 from '../assets/images/Sunset POSTER.jpg';
-
 import rTeamImg1 from '../assets/images/jpeg-optimizer_IMG_1673.JPG';
-import rTeamImg2 from '../assets/images/jpeg-optimizer_IMG_1699.JPG';
-import rTeamImg3 from '../assets/images/jpeg-optimizer_IMG_5761.JPG';
-import rTeamImg4 from '../assets/images/jpeg-optimizer_IMG_5791.jpg';
-import rTeamImg5 from '../assets/images/jpeg-optimizer_IMG_5871.jpg';
-import rTeamImg6 from '../assets/images/jpeg-optimizer_IMG_5907.JPG';
-import rTeamImg7 from '../assets/images/jpeg-optimizer_IMG_7740.JPG';
-import rTeamImg8 from '../assets/images/jpeg-optimizer_IMG_7769.JPG';
-import rTeamImg9 from '../assets/images/jpeg-optimizer_IMG_7998.JPG';
-import rTeamImg10 from '../assets/images/jpeg-optimizer_IMG_8078.JPG';
-import rTeamImg11 from '../assets/images/jpeg-optimizer_IMG_9059.JPG';
 
 interface GalleryTemplate {
   id: string;
@@ -62,7 +22,75 @@ interface GalleryTemplate {
   galleryTitle: string;
   thumb: string;
   images: string[];
+  loadImages?: () => Promise<string[]>;
 }
+
+// Lazy image loaders for each gallery
+const galleryLoaders = {
+  outreach: async () => {
+    const modules = await Promise.all([
+      import('../assets/images/IMG_5713.jpg'),
+      import('../assets/images/IMG_5791.jpg'),
+      import('../assets/images/IMG_5821.jpg'),
+      import('../assets/images/IMG_5871.jpg'),
+      import('../assets/images/IMG_7750.jpg'),
+      import('../assets/images/IMG_8107.jpg'),
+      import('../assets/images/IMG_8164.jpg'),
+      import('../assets/images/IMG_8181.jpg'),
+      import('../assets/images/IMG_8191.jpg'),
+      import('../assets/images/IMG_8271.jpg'),
+    ]);
+    return modules.map(m => m.default);
+  },
+  fundraisers: async () => {
+    const modules = await Promise.all([
+      import('../assets/images/IMG_0032.jpg'),
+      import('../assets/images/IMG_0033.jpg'),
+      import('../assets/images/IMG_0034.jpg'),
+      import('../assets/images/IMG_0037.jpg'),
+      import('../assets/images/IMG_0051.jpg'),
+      import('../assets/images/IMG_0059.jpg'),
+      import('../assets/images/IMG_0062.jpg'),
+      import('../assets/images/IMG_0063.jpg'),
+      import('../assets/images/IMG_0064.jpg'),
+      import('../assets/images/IMG_0065.jpg'),
+      import('../assets/images/IMG_1852.jpg'),
+      import('../assets/images/_MG_3559.jpg'),
+    ]);
+    return modules.map(m => m.default);
+  },
+  photo: async () => {
+    const modules = await Promise.all([
+      import('../assets/images/IMG_4640.jpg'),
+      import('../assets/images/IMG_5967.jpg'),
+      import('../assets/images/IMG_7617.jpg'),
+      import('../assets/images/IMG_7691.jpg'),
+      import('../assets/images/IMG_7760.jpg'),
+      import('../assets/images/IMG_7969.jpg'),
+      import('../assets/images/IMG_8196.jpg'),
+      import('../assets/images/IMG_9049.jpg'),
+      import('../assets/images/IMG_9067.jpg'),
+      import('../assets/images/Sunset POSTER.jpg'),
+    ]);
+    return modules.map(m => m.default);
+  },
+  wedding: async () => {
+    const modules = await Promise.all([
+      import('../assets/images/jpeg-optimizer_IMG_1673.JPG'),
+      import('../assets/images/jpeg-optimizer_IMG_1699.JPG'),
+      import('../assets/images/jpeg-optimizer_IMG_5761.JPG'),
+      import('../assets/images/jpeg-optimizer_IMG_5791.jpg'),
+      import('../assets/images/jpeg-optimizer_IMG_5871.jpg'),
+      import('../assets/images/jpeg-optimizer_IMG_5907.JPG'),
+      import('../assets/images/jpeg-optimizer_IMG_7740.JPG'),
+      import('../assets/images/jpeg-optimizer_IMG_7769.JPG'),
+      import('../assets/images/jpeg-optimizer_IMG_7998.JPG'),
+      import('../assets/images/jpeg-optimizer_IMG_8078.JPG'),
+      import('../assets/images/jpeg-optimizer_IMG_9059.JPG'),
+    ]);
+    return modules.map(m => m.default);
+  }
+};
 
 const initialTemplates: GalleryTemplate[] = [
   {
@@ -70,75 +98,32 @@ const initialTemplates: GalleryTemplate[] = [
     title: 'Outreach',
     galleryTitle: 'Outreach',
     thumb: outreachImg1,
-    images: [
-      outreachImg1,
-      outreachImg2,
-      outreachImg3,
-      outreachImg4,
-      outreachImg5,
-      outreachImg6,
-      outreachImg7,
-      outreachImg8,
-      outreachImg9,
-      outreachImg10,
-    ]
+    images: [],
+    loadImages: galleryLoaders.outreach
   },
   {
     id: 'fundraisers',
     title: 'Fundraisers',
     galleryTitle: 'Fundraisers',
     thumb: fundraiserImg1,
-    images: [
-      fundraiserImg1,
-      fundraiserImg2,
-      fundraiserImg3,
-      fundraiserImg4,
-      fundraiserImg5,
-      fundraiserImg6,
-      fundraiserImg7,
-      fundraiserImg8,
-      fundraiserImg9,
-      fundraiserImg10,
-      fundraiserImg11,
-      fundraiserImg12,
-    ]
+    images: [],
+    loadImages: galleryLoaders.fundraisers
   },
   {
     id: 'photo',
     title: 'Filming',
     galleryTitle: 'Filming',
     thumb: filmingImg1,
-    images: [
-      filmingImg1,
-      filmingImg2,
-      filmingImg3,
-      filmingImg4,
-      filmingImg5,
-      filmingImg6,
-      filmingImg7,
-      filmingImg8,
-      filmingImg9,
-      filmingImg10,
-    ]
+    images: [],
+    loadImages: galleryLoaders.photo
   },
   {
     id: 'wedding',
     title: 'The R-Team',
     galleryTitle: 'The R-Team',
     thumb: rTeamImg1,
-    images: [
-      rTeamImg1,
-      rTeamImg2,
-      rTeamImg3,
-      rTeamImg4,
-      rTeamImg5,
-      rTeamImg6,
-      rTeamImg7,
-      rTeamImg8,
-      rTeamImg9,
-      rTeamImg10,
-      rTeamImg11,
-    ]
+    images: [],
+    loadImages: galleryLoaders.wedding
   }
 ];
 
@@ -196,6 +181,7 @@ export default function Features() {
   const [searchParams] = useSearchParams();
   const location = useLocation();
   const [templates, setTemplates] = useState<GalleryTemplate[]>(initialTemplates);
+  const [loadedGalleries, setLoadedGalleries] = useState<Set<string>>(new Set());
   const [activeTemplateId, setActiveTemplateId] = useState<string>(() => {
     const templateParam = searchParams.get('template') || searchParams.get('category') || searchParams.get('tab');
     if (templateParam === 'wedding' || templateParam === 'the-r-team' || templateParam === 'r-team') return 'wedding';
@@ -211,7 +197,34 @@ export default function Features() {
   const [active2DEpisodeIndex, setActive2DEpisodeIndex] = useState<number | null>(null);
   const [isDragging, setIsDragging] = useState(false);
   const [isSaved, setIsSaved] = useState(true);
+  const [isLoadingImages, setIsLoadingImages] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
+
+  // Load images for active gallery
+  const loadGalleryImages = useCallback(async (templateId: string) => {
+    if (loadedGalleries.has(templateId)) return;
+    
+    const template = templates.find(t => t.id === templateId);
+    if (!template || !template.loadImages || template.images.length > 0) return;
+
+    setIsLoadingImages(true);
+    try {
+      const images = await template.loadImages();
+      setTemplates(prev => prev.map(t => 
+        t.id === templateId ? { ...t, images } : t
+      ));
+      setLoadedGalleries(prev => new Set(prev).add(templateId));
+    } catch (error) {
+      console.error(`Failed to load gallery ${templateId}:`, error);
+    } finally {
+      setIsLoadingImages(false);
+    }
+  }, [templates, loadedGalleries]);
+
+  // Load active gallery on mount and when it changes
+  useEffect(() => {
+    loadGalleryImages(activeTemplateId);
+  }, [activeTemplateId, loadGalleryImages]);
 
   // Sync active template when searchParams or location hash changes
   useEffect(() => {
@@ -284,7 +297,7 @@ export default function Features() {
 
     const timer = setInterval(() => {
       setCurrentImageIndex((prev) => (prev + 1) % activeTemplate.images.length);
-    }, 5000);
+    }, 10000);
 
     return () => clearInterval(timer);
   }, [activeTemplate, currentImageIndex]);
@@ -429,12 +442,14 @@ export default function Features() {
                             src={activeTemplate.id === template.id ? (template.images[currentImageIndex] || template.images[0]) : (template.thumb || template.images[0])} 
                             alt={template.title} 
                             className="w-full h-full object-cover p-1 rounded-[10px]" 
+                            loading="lazy"
                           />
                         ) : template.thumb ? (
                           <img 
                             src={template.thumb} 
                             alt={template.title} 
                             className="w-full h-full object-cover p-1 rounded-[10px]" 
+                            loading="lazy"
                           />
                         ) : (
                           <div className="w-full h-full flex flex-col items-center justify-center bg-[#151515] text-gray-500 p-2 text-center">
@@ -488,7 +503,12 @@ export default function Features() {
                     isDragging ? 'border-2 border-dashed border-[#71ea27] bg-[#71ea27]/5' : ''
                   }`}
                 >
-                  {activeTemplate.images && activeTemplate.images.length > 0 ? (
+                  {isLoadingImages ? (
+                    <div className="flex flex-col items-center justify-center py-16">
+                      <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-[#71ea27] mb-4"></div>
+                      <p className="text-gray-400">Loading gallery images...</p>
+                    </div>
+                  ) : activeTemplate.images && activeTemplate.images.length > 0 ? (
                     <>
                       <AnimatePresence mode="wait">
                         <motion.img
@@ -500,6 +520,7 @@ export default function Features() {
                           exit={{ opacity: 0, x: -20 }}
                           transition={{ duration: 0.3 }}
                           className="w-full max-h-[600px] object-contain drop-shadow-2xl"
+                          loading="lazy"
                         />
                       </AnimatePresence>
                       
@@ -555,7 +576,7 @@ export default function Features() {
                         }`}
                         aria-label={`Go to image ${idx + 1}`}
                       >
-                        <img src={img} alt={`Thumb ${idx + 1}`} className="w-full h-full object-cover" />
+                        <img src={img} alt={`Thumb ${idx + 1}`} className="w-full h-full object-cover" loading="lazy" />
                       </button>
                     ))}
                   </div>

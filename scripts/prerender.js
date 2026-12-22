@@ -34,6 +34,11 @@ const routes = [
     description: 'Explore our journey through images from outreach programs, filming sites, seminars, and community engagement across Zimbabwe.',
   },
   {
+    path: '/support-us',
+    title: 'Support Us | The Elephant Rose Foundation',
+    description: 'Join us in empowering communities through environmental conservation. Learn how you can support our mission through donations and partnerships.',
+  },
+  {
     path: '/contact',
     title: 'Contact Us & Donate | The Elephant Rose Foundation',
     description: 'Get in touch with The Elephant Rose Foundation. Support our mission through donations or learn about other ways to get involved in environmental conservation.',
@@ -56,7 +61,7 @@ function injectMetaTags(html, route) {
     );
   } else {
     result = result.replace(
-      /<meta name="description" content=".*?"\/>/,
+      /<meta name="description" content="[^"]*"[^>]*>/,
       `<meta name="description" content="${route.description}" />`
     );
   }
@@ -85,5 +90,16 @@ routes.forEach((route) => {
     console.log(`✓ Created: ${route.path}/index.html`);
   }
 });
+
+// Generate 404.html for proper 404 status codes
+const notFoundRoute = {
+  title: '404 - Page Not Found | The Elephant Rose Foundation',
+  description: 'The page you are looking for could not be found. Return to our homepage to explore our environmental conservation work in Zimbabwe.',
+};
+
+const notFoundHtml = injectMetaTags(baseHtml, notFoundRoute);
+const notFoundPath = path.join(distPath, '404.html');
+fs.writeFileSync(notFoundPath, notFoundHtml, 'utf-8');
+console.log('✓ Created: 404.html');
 
 console.log('\n✓ Prerendering complete! All routes now have SEO-optimized HTML.');
